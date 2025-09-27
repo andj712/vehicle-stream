@@ -1,0 +1,31 @@
+FROM bitnami/spark:3.5.3
+
+USER root
+
+# Install curl
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Spark and Scala versions
+ENV SPARK_SCALA_VERSION=2.12
+ENV SPARK_VERSION=3.5.3
+
+# Download compatible Spark Kafka connectors and dependencies
+RUN mkdir -p /opt/bitnami/spark/jars && \
+    # Spark SQL Kafka connector - matching exact version
+    curl -L -o /opt/bitnami/spark/jars/spark-sql-kafka-0-10_${SPARK_SCALA_VERSION}-${SPARK_VERSION}.jar \
+    https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_${SPARK_SCALA_VERSION}/${SPARK_VERSION}/spark-sql-kafka-0-10_${SPARK_SCALA_VERSION}-${SPARK_VERSION}.jar && \
+    \
+    # Spark token provider - matching exact version
+    curl -L -o /opt/bitnami/spark/jars/spark-token-provider-kafka-0-10_${SPARK_SCALA_VERSION}-${SPARK_VERSION}.jar \
+    https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_${SPARK_SCALA_VERSION}/${SPARK_VERSION}/spark-token-provider-kafka-0-10_${SPARK_SCALA_VERSION}-${SPARK_VERSION}.jar && \
+    \
+    # Use Kafka clients version that's compatible with Spark 3.5.3
+    # Spark 3.5.3 typically works with Kafka clients 3.4.x
+    curl -L -o /opt/bitnami/spark/jars/kafka-clients-3.4.1.jar \
+    https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar && \
+    \
+    # Commons pool2 - use version compatible with Spark 3.5.3
+    curl -L -o /opt/bitnami/spark/jars/commons-pool2-2.12.0.jar \
+    https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.12.0/commons-pool2-2.12.0.jar
+
+USER 1001

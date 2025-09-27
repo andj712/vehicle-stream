@@ -1,0 +1,10 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Instaliraj dependencije
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Skripte i CSV fajlovi će se mount-ovati preko docker-compose.yml
+CMD ["python", "producer.py"]
