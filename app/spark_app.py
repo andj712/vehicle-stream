@@ -59,7 +59,12 @@ query = classified.select("time", "asset", "speed", "limit", "status") \
     .option("checkpointLocation", "/app/checkpoint") \
     .option("path", "/app/output") \
     .option("header", "true") \
-    .trigger(processingTime="5 seconds") \
+    .trigger(processingTime="10 seconds") \
     .start()
+
+# Add some logging
+import time
+print("=== Streaming query started ===")
+print(f"Query ID: {query.id}")
 
 query.awaitTermination()

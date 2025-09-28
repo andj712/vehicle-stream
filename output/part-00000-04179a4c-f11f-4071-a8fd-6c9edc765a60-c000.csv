@@ -1,0 +1,11 @@
+time,asset,speed,limit,status
+11:59:39,Vozilo1,2,40,SAFE
+11:59:43,Vozilo1,7,40,SAFE
+11:59:47,Vozilo1,13,40,SAFE
+11:59:50,Vozilo1,10,40,SAFE
+11:59:53,Vozilo1,7,40,SAFE
+11:59:55,Vozilo1,5,40,SAFE
+11:59:56,Vozilo1,5,40,SAFE
+11:59:57,Vozilo1,8,40,SAFE
+12:00:06,Vozilo1,16,40,SAFE
+12:00:16,Vozilo1,8,40,SAFE
