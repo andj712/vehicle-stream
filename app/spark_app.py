@@ -17,7 +17,7 @@ veh_stream = spark.readStream \
 sign_stream = spark.readStream \
     .format("kafka") \
     .option("kafka.bootstrap.servers", "kafka:9092") \
-    .option("subscribe", "signs") \
+    .option("subscribe", "traffic_signs") \
     .option("startingOffsets", "earliest") \
     .load()
 
@@ -51,13 +51,14 @@ classified = joined.withColumn(
     when(col("speed").cast("int") > col("limit"), "DANGEROUS").otherwise("SAFE")
 )
 
-# 7. Snimi rezultat u CSV (streaming sink)
+# 7. Snimi rezultat u CSV (streaming sink) - FIXED PATHS
 query = classified.select("time", "asset", "speed", "limit", "status") \
     .writeStream \
     .outputMode("append") \
     .format("csv") \
-    .option("checkpointLocation", "checkpoint/") \
-    .option("path", "output/") \
+    .option("checkpointLocation", "/app/checkpoint") \
+    .option("path", "/app/output") \
+    .option("header", "true") \
     .trigger(processingTime="5 seconds") \
     .start()
 
